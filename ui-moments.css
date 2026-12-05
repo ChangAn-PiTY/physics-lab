@@ -1,0 +1,83 @@
+﻿/* UI Moments-inspired interaction layer for the physics workbench.
+   Additive only: it never changes layout, data flow or existing ink motion. */
+body.ink-ui :is(.btn, button:not(.exp-card), [role="button"], .lg-button) {
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+  transition:
+    translate .32s var(--ink-ease, cubic-bezier(.2, .8, .2, 1)),
+    scale .16s cubic-bezier(.2, .9, .3, 1.2),
+    box-shadow .38s var(--ink-ease, ease),
+    background-color .38s var(--ink-ease, ease),
+    border-color .38s var(--ink-ease, ease),
+    color .38s var(--ink-ease, ease);
+}
+
+body.ink-ui :is(.btn, button:not(.exp-card), [role="button"], .lg-button):not(:disabled):not([aria-disabled="true"]):hover {
+  translate: 0 -1px;
+}
+
+body.ink-ui :is(.btn, button:not(.exp-card), [role="button"], .lg-button):not(:disabled):not([aria-disabled="true"]):active {
+  scale: .972;
+  transition-duration: .08s;
+}
+
+body.ink-ui :is(.btn, button:not(.exp-card), [role="button"], .lg-button):focus-visible,
+body.ink-ui :is(a[href], summary):focus-visible {
+  outline: 2px solid var(--blue, #2456d6) !important;
+  outline-offset: 3px !important;
+}
+
+body.ink-ui .ink-ripple {
+  background: radial-gradient(circle, rgba(255, 255, 255, .62), rgba(36, 86, 214, .16) 56%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+body.ink-ui .btn.primary .ink-ripple,
+body.ink-ui button.primary .ink-ripple {
+  background: radial-gradient(circle, rgba(255, 255, 255, .58), rgba(255, 255, 255, .1) 58%, transparent 74%);
+}
+
+body.ink-ui :is(.btn, button).ui-motion-pulse,\nbody.ink-ui :is(.btn, button).ui-motion-success {\n  overflow: visible !important;\n}\n\nbody.ink-ui .ui-motion-pulse {
+  animation: uiMomentTap .42s var(--ink-ease, ease-out) both;
+}
+
+@keyframes uiMomentTap {
+  0% { box-shadow: 0 0 0 0 rgba(36, 86, 214, .28); }
+  72% { box-shadow: 0 0 0 7px rgba(36, 86, 214, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(36, 86, 214, 0); }
+}
+
+body.ink-ui .ui-motion-success {
+  animation: uiMomentSuccess .85s var(--ink-ease, ease-out) both;
+}
+
+@keyframes uiMomentSuccess {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 99, 0); }
+  28% { box-shadow: 0 0 0 3px rgba(13, 148, 99, .30), 0 0 22px rgba(13, 148, 99, .20); }
+  68% { box-shadow: 0 0 0 5px rgba(13, 148, 99, 0); }
+}
+
+body.ink-ui .hist-badge.is-bouncing {
+  animation: uiMomentBadge .46s cubic-bezier(.2, .9, .3, 1.25) both;
+}
+
+@keyframes uiMomentBadge {
+  0%, 100% { scale: 1; }
+  42% { scale: 1.28; }
+  70% { scale: .92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ink-ui :is(.btn, button:not(.exp-card), [role="button"], .lg-button) {
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  body.ink-ui .ui-motion-pulse,
+  body.ink-ui .ui-motion-success,
+  body.ink-ui .hist-badge.is-bouncing {
+    animation: none !important;
+  }
+}
+
